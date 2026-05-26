@@ -6,16 +6,22 @@ public class TaskManager {
     public TaskManager() {
         this.taskList = new ArrayList<>();
     }
-
-    public void viewAllTasks() {
-        if (taskList.isEmpty()) {
-            System.out.println("Pemberitahuan: Belum ada tugas dalam daftar.");
-            return;
-        }
+    public void updateTask(int taskId, String newTitle) {
+        Task task = findTaskById(taskId);
         
-        System.out.println("\n=== DAFTAR TUGAS ===");
-        for (Task task : taskList) {
-            System.out.println("[" + task.getId() + "] " + task.getTitle());
+        if (task != null) {
+            task.setTitle(newTitle); 
+            System.out.println("Success: Task ID " + taskId + " berhasil diperbarui.");
+        } else {
+            System.out.println("Error: Task dengan ID " + taskId + " tidak ditemukan.");
         }
+    }
+    private Task findTaskById(int taskId) {
+        for (Task task : taskList) {
+            if (task.getId() == taskId) {
+                return task;
+            }
+        }
+        return null;
     }
 }
