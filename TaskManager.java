@@ -6,14 +6,14 @@ public class TaskManager {
     public TaskManager() {
         this.taskList = new ArrayList<>();
     }
-    public void updateTask(int taskId, String newTitle) {
+    public void deleteTask(int taskId) {
         Task task = findTaskById(taskId);
         
         if (task != null) {
-            task.setTitle(newTitle); 
-            System.out.println("Success: Task ID " + taskId + " berhasil diperbarui.");
+            taskList.remove(task);
+            System.out.println("Success: Task ID " + taskId + " berhasil dihapus.");
         } else {
-            System.out.println("Error: Task dengan ID " + taskId + " tidak ditemukan.");
+            System.out.println("Error: Gagal menghapus, Task ID " + taskId + " tidak ditemukan.");
         }
     }
     private Task findTaskById(int taskId) {
