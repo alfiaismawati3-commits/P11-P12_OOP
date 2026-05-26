@@ -7,9 +7,15 @@ public class TaskManager {
         this.taskList = new ArrayList<>();
     }
 
-   
-    public void addTask(Task newTask) {
-        taskList.add(newTask);
-        System.out.println("Success: Task \"" + newTask.getTitle() + "\" berhasil ditambahkan.");
+    public void viewAllTasks() {
+        if (taskList.isEmpty()) {
+            System.out.println("Pemberitahuan: Belum ada tugas dalam daftar.");
+            return;
+        }
+        
+        System.out.println("\n=== DAFTAR TUGAS ===");
+        for (Task task : taskList) {
+            System.out.println("[" + task.getId() + "] " + task.getTitle());
+        }
     }
 }
